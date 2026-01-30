@@ -1,0 +1,167 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top left, #0b0c3b, #1a1a40, #3a0f5c);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background-size: 400% 400%;
+  animation: cosmicBG 20s ease infinite;
+}
+
+@keyframes cosmicBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h1 {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ff9df5;
+  text-shadow: 0 0 10px #ff9df5, 0 0 20px #ff9df5, 0 0 30px #ff9df5;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {text-shadow: 0 0 5px #ff9df5, 0 0 10px #ff9df5;}
+  to {text-shadow: 0 0 20px #ff9df5, 0 0 40px #ff9df5;}
+}
+
+input, select, button {
+  font-size: 1rem;
+  padding: 10px 15px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  margin: 5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+input:hover, select:hover, button:hover {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5), 0 0 30px #ff9df5;
+}
+
+button {
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff6bcb, #4dc9ff);
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+#list {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 77, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.task:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(255, 77, 255, 0.5), 0 0 50px #4dc9ff;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+  color: #888;
+}
+
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff9df5;
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 60px;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.task button {
+  background: linear-gradient(45deg, #ff3c97, #3cdfff);
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task {
+  opacity: 0;
+  animation: fadeIn 0.5s forwards;
+}
+
+@keyframes fadeIn {
+  to {opacity: 1;}
+}
+
+@media (max-width: 500px) {
+  h1 {
+    font-size: 2rem;
+  }
+  input, select, button {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+select {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+select option {
+  background: #1a1a40;
+  color: #ffffff;
+}
+
+select option:checked,
+select option:hover {
+  background: #ff9df5;
+  color: #1a1a40;
+}
+
+input[type="number"] {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+select:focus,
+input[type="number"]:focus {
+  box-shadow: 0 0 15px #ff9df5, 0 0 30px rgba(255, 157, 245, 0.6);
+}
